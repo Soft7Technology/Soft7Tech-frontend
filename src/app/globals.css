@@ -1,0 +1,1367 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   SOFT7 design tokens
+   -------------------------------------------------------------------------
+   1. Primitives   raw brand values. Only this file may use them.
+   2. Semantic     what a colour is FOR (surface, ink, line, accent...).
+                   Defined per theme on [data-theme], so a theme can also be
+                   scoped to any element (used by /design-system).
+   3. Tailwind     @theme inline maps semantic tokens to utilities
+                   (bg-surface-0, text-ink, border-line, text-display-xl ...).
+   Components use semantic utilities only. `npm run check:tokens` enforces
+   this for the new component folders.
+   ========================================================================= */
+
+/* 1. Primitives ---------------------------------------------------------- */
+:root {
+  /* Logo green, sampled from the official logo (soft7.in /logo-light.png). 8.7:1 on forest-900. */
+  --s7-signal: #47cf54;
+  /* Text-safe green for light surfaces (5.5:1 on ivory-100, 5.0:1 on ivory-200). */
+  --s7-signal-ink: #18702f;
+
+  --s7-forest-950: #050f0b;
+  --s7-forest-900: #081c15;
+  --s7-forest-850: #0b2219;
+  --s7-forest-800: #0f2a20;
+  --s7-forest-700: #164a35;
+
+  --s7-ivory-50: #f8f7f2;
+  --s7-ivory-100: #f3f2eb;
+  --s7-ivory-200: #eae8df;
+  --s7-ivory-300: #dcd9cc;
+
+  --s7-charcoal: #121714;
+  --s7-graphite: #2a332e;
+  --s7-sage-300: #a9b5ad;
+  --s7-sage-400: #84958b;
+  --s7-sage-600: #55625b;
+}
+
+/* 2. Semantic tokens: DARK (default) ------------------------------------- */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --surface-0: var(--s7-forest-900); /* page */
+  --surface-1: var(--s7-forest-850); /* alternate section */
+  --surface-2: var(--s7-forest-800); /* inset, fields */
+  --surface-3: var(--s7-forest-700); /* strongest tint */
+  --surface-inverse: var(--s7-ivory-100);
+
+  --ink: var(--s7-ivory-100); /* headlines + primary text, 15.8:1 */
+  --ink-2: #c9d1cb; /* body copy */
+  --ink-muted: var(--s7-sage-400); /* 5.6:1 on surface-0 */
+  --ink-inverse: var(--s7-forest-900);
+
+  --line: rgb(243 242 235 / 0.12);
+  --line-strong: rgb(243 242 235 / 0.26);
+
+  --accent: var(--s7-signal); /* graphics, rules, marks */
+  --accent-text: var(--s7-signal); /* 8.7:1 on surface-0 */
+  --on-accent: var(--s7-forest-900);
+
+  --cta-bg: var(--s7-ivory-100);
+  --cta-fg: var(--s7-forest-900);
+  --cta-hover-bg: var(--s7-signal);
+  --cta-hover-fg: var(--s7-forest-900);
+
+  --focus: var(--s7-signal);
+  --selection-bg: var(--s7-signal);
+  --selection-fg: var(--s7-forest-900);
+  --nav-glass: rgb(8 28 21 / 0.82);
+
+  /* 3D scene (read by the Structure scene through getComputedStyle) */
+  --scene-fog: #081c15;
+  --scene-ambient: #244c3b;
+  --scene-key: #f3f2eb;
+  --scene-rim: #47cf54;
+  --scene-stone: #3a4740;
+  --scene-stone-2: #46544c;
+  --scene-metal: #2f9a63;
+
+  /* Media (project imagery). Dark: images sit flush on forest, toned down a
+     touch so bright screenshots do not glare. */
+  --media-bg: var(--s7-forest-850);
+  --media-line: transparent;
+  --media-filter: brightness(0.94) saturate(0.96);
+  --media-scrim: linear-gradient(to top, rgb(5 15 11 / 0.72), transparent 55%);
+
+  /* Theme-specific logo artwork (see components/brand/Logo.tsx) */
+  --logo-on-dark: block;
+  --logo-on-light: none;
+}
+
+/* 2. Semantic tokens: LIGHT ---------------------------------------------- */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --surface-0: var(--s7-ivory-100);
+  --surface-1: var(--s7-ivory-200);
+  --surface-2: var(--s7-ivory-50);
+  --surface-3: var(--s7-ivory-300);
+  --surface-inverse: var(--s7-forest-900);
+
+  --ink: var(--s7-forest-900); /* deep forest headlines, 15.8:1 */
+  --ink-2: var(--s7-graphite); /* charcoal body copy */
+  --ink-muted: var(--s7-sage-600); /* 5.7:1 on surface-0 */
+  --ink-inverse: var(--s7-ivory-100);
+
+  --line: rgb(8 28 21 / 0.12);
+  --line-strong: rgb(8 28 21 / 0.24);
+
+  --accent: var(--s7-signal); /* graphics only: 1.8:1, never for text */
+  --accent-text: var(--s7-signal-ink);
+  --on-accent: var(--s7-forest-900);
+
+  --cta-bg: var(--s7-forest-900);
+  --cta-fg: var(--s7-ivory-100);
+  --cta-hover-bg: var(--s7-forest-700);
+  --cta-hover-fg: var(--s7-ivory-100);
+
+  --focus: var(--s7-signal-ink);
+  --selection-bg: var(--s7-forest-900);
+  --selection-fg: var(--s7-ivory-100);
+  --nav-glass: rgb(243 242 235 / 0.84);
+
+  --scene-fog: #ece9df;
+  --scene-ambient: #f3f2eb;
+  --scene-key: #ffffff;
+  --scene-rim: #164a35;
+  --scene-stone: #cfcabb;
+  --scene-stone-2: #dedacd;
+  --scene-metal: #7fa58f;
+
+  /* Light: images framed by a hairline so white screenshots keep an edge
+     against ivory; no tonal filter. */
+  --media-bg: var(--s7-ivory-200);
+  --media-line: var(--line);
+  --media-filter: none;
+  --media-scrim: linear-gradient(to top, rgb(18 23 20 / 0.62), transparent 55%);
+
+  --logo-on-dark: none;
+  --logo-on-light: block;
+}
+
+/* Legacy aliases: the not-yet-redesigned sections (Hero, Chapters 2-3, Navbar)
+   still read these names. Remove each one when its last user is rebuilt. */
+:root,
+[data-theme] {
+  --bg-primary: var(--surface-0);
+  --bg-secondary: var(--surface-1);
+  --bg-tertiary: var(--surface-2);
+  --bg-stage: var(--surface-1);
+  --bg-hover: var(--surface-2);
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-2);
+  --text-muted: var(--ink-muted);
+  --text-accent: var(--accent-text);
+  --text-accent-strong: var(--accent-text);
+  --border-subtle: var(--line);
+  --border-strong: var(--line-strong);
+  --cta-text: var(--cta-fg);
+  --cta-hover-text: var(--cta-hover-fg);
+  --nav-bg: var(--nav-glass);
+  --nav-bg-scrolled: var(--nav-glass);
+  --nav-dropdown-bg: var(--surface-1);
+  --slate-900: var(--ink);
+}
+
+/* 3. Tailwind mapping ---------------------------------------------------- */
+@theme inline {
+  --color-surface-0: var(--surface-0);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-surface-inverse: var(--surface-inverse);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-inverse: var(--ink-inverse);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+  --color-cta: var(--cta-bg);
+  --color-cta-fg: var(--cta-fg);
+  --color-cta-hover: var(--cta-hover-bg);
+  --color-cta-hover-fg: var(--cta-hover-fg);
+  --color-focus: var(--focus);
+
+  --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  /* Legacy only: new components do not use mono. Drop with the old sections. */
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+}
+
+@theme {
+  /* Fluid type scale, 360px -> 1440px. Display sizes use Space Grotesk. */
+  /* Editorial index rows (capabilities list, footer links in large type). */
+  --text-index: clamp(1.75rem, 1rem + 3.4vw, 4.5rem);
+  --text-index--line-height: 1;
+  --text-index--letter-spacing: -0.035em;
+  /* Captions and project meta (category, stack). */
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.5;
+  /* Hero only: sized so "TECHNOLOGY." fits one line from 360px up. */
+  --text-hero: clamp(2.6rem, min(0.4rem + 11.6vw, 18.5svh), 12rem);
+  --text-hero--line-height: 0.86;
+  --text-hero--letter-spacing: -0.05em;
+  --text-display-xl: clamp(3.25rem, 1.55rem + 7.55vw, 9.75rem);
+  --text-display-xl--line-height: 0.88;
+  --text-display-xl--letter-spacing: -0.045em;
+  --text-display-l: clamp(2.5rem, 1.45rem + 4.65vw, 6.25rem);
+  --text-display-l--line-height: 0.92;
+  --text-display-l--letter-spacing: -0.04em;
+  --text-display-m: clamp(2rem, 1.4rem + 2.65vw, 3.875rem);
+  --text-display-m--line-height: 1;
+  --text-display-m--letter-spacing: -0.03em;
+  --text-display-s: clamp(1.5rem, 1.25rem + 1.1vw, 2.25rem);
+  --text-display-s--line-height: 1.1;
+  --text-display-s--letter-spacing: -0.02em;
+  --text-lead: clamp(1.125rem, 1rem + 0.55vw, 1.5rem);
+  --text-lead--line-height: 1.45;
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.2;
+  --text-label--letter-spacing: 0.14em;
+
+  --radius-s7: 2px;
+
+  --ease-s7-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-s7-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Layout + motion tokens (plain CSS so components can read them too) */
+:root {
+  --container: 1440px;
+  --gutter: clamp(1.25rem, 0.6rem + 2.9vw, 3rem);
+  --section-y: clamp(5rem, 3rem + 8.9vw, 11rem);
+  --nav-h: 4.5rem;
+
+  --dur-fast: 160ms;
+  --dur-base: 320ms;
+  --dur-slow: 720ms;
+  --dur-cinematic: 1200ms;
+}
+
+/* Base ------------------------------------------------------------------- */
+@layer base {
+  html {
+    background-color: var(--surface-0);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--surface-0);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  /* A scoped theme (e.g. a preview panel) paints its own surface. */
+  [data-theme] {
+    color: var(--ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--selection-bg);
+    color: var(--selection-fg);
+  }
+}
+
+/* Components ------------------------------------------------------------- */
+@layer components {
+  /* Site container: 1440 max, fluid gutters. */
+  .s7-container {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* 4 columns on phones, 8 on tablets, 12 from 1024px. */
+  .s7-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+  @media (min-width: 768px) {
+    .s7-grid {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .s7-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+  }
+
+  .s7-section {
+    padding-block: var(--section-y);
+  }
+
+  /* Uppercase chapter / section label. */
+  .s7-label {
+    font-family: var(--font-display);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    font-weight: 500;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .s7-balance {
+    text-wrap: balance;
+  }
+
+  /* Editorial split: a narrow label column and a wide content column
+     (3 + 9 of 12 from 1024px; stacked below). */
+  .s7-split {
+    display: grid;
+    gap: 2rem var(--gutter);
+  }
+  @media (min-width: 1024px) {
+    .s7-split {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    }
+  }
+
+  /* Media frame for project imagery. Square corners, theme-directed tone,
+     optional slow zoom on hover (fine pointers only, see motion rules). */
+  .s7-media {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--media-bg);
+    box-shadow: inset 0 0 0 1px var(--media-line);
+  }
+  .s7-media > img,
+  .s7-media > [data-media-inner] {
+    filter: var(--media-filter);
+    transition:
+      scale 900ms var(--ease-s7-out),
+      filter var(--dur-slow) var(--ease-s7-out);
+  }
+  /* The hairline sits above the image. */
+  .s7-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 1px var(--media-line);
+  }
+  .s7-scrim::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--media-scrim);
+  }
+
+  .s7-logo-on-dark {
+    display: var(--logo-on-dark);
+  }
+  .s7-logo-on-light {
+    display: var(--logo-on-light);
+  }
+}
+
+/* Theme change: circular reveal from the toggle (View Transitions API).
+   ThemeToggle drives the clip-path; here we only switch off the default
+   cross-fade. Browsers without the API change theme instantly. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Legacy utilities: used by sections that have not been redesigned yet.
+   They are SaaS idioms the new system does not use; delete with their users. */
+@layer components {
+  .bg-dot-grid {
+    background-image: radial-gradient(rgb(5 150 105 / 0.14) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .bg-dot-grid-dark {
+    background-image: radial-gradient(rgb(52 211 153 / 0.18) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .gradient-text-emerald {
+    background: linear-gradient(135deg, #059669 0%, #10b981 55%, #34d399 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .surface-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .surface-card:hover {
+    transform: translateY(-3px);
+    border-color: rgb(16 185 129 / 0.45);
+    box-shadow: 0 14px 32px -10px rgb(5 150 105 / 0.16);
+  }
+}
+
+/* Hero + navigation motion ------------------------------------------------ */
+
+/* Dot matrix reveal: the visual resolves out of a grid of dots that grow
+   until they merge (reel ref. "dot matrix reveal"). Pure CSS, runs once. */
+@property --s7-dot {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 8px;
+}
+
+@layer components {
+  .s7-dot-reveal {
+    -webkit-mask-image: radial-gradient(circle, black var(--s7-dot), transparent calc(var(--s7-dot) + 0.75px));
+    mask-image: radial-gradient(circle, black var(--s7-dot), transparent calc(var(--s7-dot) + 0.75px));
+    -webkit-mask-size: 11px 11px;
+    mask-size: 11px 11px;
+  }
+
+  /* The green dot field that flashes up while the visual resolves. */
+  .s7-dot-field {
+    background-image: radial-gradient(circle, var(--accent) 1.1px, transparent 1.6px);
+    background-size: 11px 11px;
+    opacity: 0;
+  }
+
+  /* Headline lines rise from behind a mask once on load. */
+  .s7-rise-line {
+    display: block;
+    overflow: clip;
+    overflow-clip-margin: 0.08em;
+    padding-block: 0.02em;
+  }
+  .s7-rise-line > span {
+    display: block;
+  }
+
+  /* "Follow text": each headline line leans towards the pointer; JS only
+     writes --px / --py (-1..1) on the hero, CSS does the rest. --depth
+     sets how far a line sits from the viewer. */
+  .s7-follow {
+    transform: perspective(1200px)
+      translate3d(
+        calc(var(--px, 0) * var(--depth, 1) * 10px),
+        calc(var(--py, 0) * var(--depth, 1) * 6px),
+        0
+      )
+      rotateY(calc(var(--px, 0) * var(--depth, 1) * 5deg))
+      rotateX(calc(var(--py, 0) * var(--depth, 1) * -4deg));
+    transform-origin: 30% 50%;
+    will-change: transform;
+  }
+
+  /* Hero headline lines and the capability trail tiles. */
+  .s7-hero-line {
+    display: block;
+    white-space: nowrap;
+  }
+
+  /* Hero headline size. --hero-scale lets each typographic edition change
+     size smoothly (capitals run smaller so they keep the same width). */
+  .s7-hero-size {
+    font-size: calc(var(--text-hero) * var(--hero-scale, 1));
+    line-height: var(--text-hero--line-height);
+    letter-spacing: var(--text-hero--letter-spacing);
+    transition:
+      font-size 700ms var(--ease-s7-in-out),
+      letter-spacing 700ms var(--ease-s7-in-out);
+  }
+  @media (max-width: 639px) {
+    .s7-hero-size {
+      font-size: calc(15.5vw * var(--hero-scale, 1));
+    }
+  }
+  .s7-hero-size [data-word] {
+    transition:
+      color 500ms var(--ease-s7-out),
+      -webkit-text-stroke-color 500ms var(--ease-s7-out);
+  }
+  .s7-hero-size .s7-hero-line {
+    transition: padding 700ms var(--ease-s7-in-out);
+  }
+
+  /* Outline type: hollow letters drawn in the accent. */
+  .s7-type-outline {
+    color: transparent;
+    -webkit-text-stroke: 0.022em var(--accent-text);
+  }
+  .s7-trail-tile {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: clamp(9rem, 12vw, 11.5rem);
+    aspect-ratio: 4 / 3;
+    padding: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  /* Liquid-glass navigation bar, applied once the page has scrolled. */
+  .s7-glass {
+    background-color: color-mix(in srgb, var(--surface-0) 64%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--ink) 9%, transparent),
+      0 1px 0 var(--line);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .s7-dot-reveal {
+    animation: s7-dot-grow 1500ms var(--ease-s7-out) 120ms both;
+  }
+  .s7-dot-field {
+    animation: s7-dot-flash 1500ms var(--ease-s7-in-out) 60ms both;
+  }
+  .s7-rise-line > span {
+    animation: s7-rise 1100ms var(--ease-s7-out) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 260ms);
+  }
+  .s7-fade-up {
+    animation: s7-fade-up 900ms var(--ease-s7-out) both;
+    animation-delay: var(--delay, 700ms);
+  }
+  .s7-scroll-cue::after {
+    animation: s7-scroll-cue 2400ms var(--ease-s7-in-out) 1800ms infinite;
+  }
+  .s7-hero-line {
+    animation: s7-fade-up 900ms var(--ease-s7-out) both;
+    animation-delay: calc(var(--i, 0) * 110ms + 120ms);
+  }
+
+  /* Image hover: slow, small zoom. Only where a real hover exists. */
+  @media (hover: hover) and (pointer: fine) {
+    .s7-media-hover:hover > img,
+    .s7-media-hover:hover > [data-media-inner],
+    a:hover .s7-media-hover > img,
+    a:hover .s7-media-hover > [data-media-inner] {
+      scale: 1.035;
+    }
+  }
+
+  /* Scroll reveals. Content is only hidden when JS is running (the theme
+     script adds .js), so nothing is lost without JavaScript. Text fades up;
+     images unmask from the bottom. Headings are never clipped. */
+  .js [data-reveal] {
+    transition:
+      opacity var(--dur-slow) var(--ease-s7-out),
+      translate var(--dur-slow) var(--ease-s7-out),
+      clip-path var(--dur-cinematic) var(--ease-s7-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .js [data-reveal="up"]:not([data-revealed]) {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  .js [data-reveal="fade"]:not([data-revealed]) {
+    opacity: 0;
+  }
+  .js [data-reveal="mask"]:not([data-revealed]) {
+    clip-path: inset(100% 0 0 0);
+  }
+  .js [data-reveal="mask"][data-revealed] {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes s7-dot-grow {
+  0% {
+    --s7-dot: 0px;
+  }
+  45% {
+    --s7-dot: 1.6px;
+  }
+  100% {
+    --s7-dot: 8px;
+  }
+}
+@keyframes s7-dot-flash {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes s7-rise {
+  from {
+    translate: 0 105%;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes s7-fade-up {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes s7-scroll-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface-card:hover {
+    transform: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ---- Selected work (Phase 4) ------------------------------------------ */
+@layer components {
+  /* Flashlight: 12 column lines, lit only around the cursor. */
+  .s7-flashlight {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: linear-gradient(to right, var(--accent-text) 1px, transparent 1px);
+    background-size: calc(100% / 12) 100%;
+    opacity: 0;
+    mask-image: radial-gradient(circle 260px at var(--fx, 50%) var(--fy, 50%), black, transparent 75%);
+    transition: opacity 500ms var(--ease-s7-out);
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .s7-flashlight-host:hover .s7-flashlight {
+      opacity: 0.55;
+    }
+  }
+
+  /* Grid collage: gathered toward the middle until the grid arrives. */
+  @media (prefers-reduced-motion: no-preference) {
+    .s7-collage-item {
+      transition:
+        translate 1200ms var(--ease-s7-out),
+        scale 1200ms var(--ease-s7-out),
+        rotate 1200ms var(--ease-s7-out),
+        opacity 700ms var(--ease-s7-out);
+      transition-delay: calc(var(--n, 0) * 90ms);
+    }
+    .js .s7-collage:not([data-assembled]) .s7-collage-item {
+      translate: var(--cx, 0) var(--cy, 0);
+      scale: 0.84;
+      rotate: var(--cr, 0deg);
+      opacity: 0;
+    }
+  }
+}
+
+/* ---- About + Approach (Phase 6) --------------------------------------- */
+@layer components {
+  /* Sunset scroll: page colour to the opposite theme's (--sun 0..1). */
+  .s7-sunset {
+    background: color-mix(
+      in oklab,
+      var(--surface-0),
+      var(--surface-inverse) calc(var(--sun, 0) * 100%)
+    );
+  }
+  .s7-sunset-content :where(h2, h3, p, li, span) {
+    transition: color 400ms var(--ease-s7-out);
+  }
+
+  /* Pour scroll: the word fills with accent from the bottom up (--fill).
+     Unfilled letters stay readable as large text (about 3:1). */
+  .s7-pour {
+    color: transparent;
+    background-image: linear-gradient(
+      to top,
+      var(--accent-text) var(--fill, 100%),
+      color-mix(in oklab, var(--ink) 45%, transparent) var(--fill, 100%)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    /* Keep descenders inside the painted box. */
+    padding-bottom: 0.08em;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .s7-pour {
+      --fill: 0%;
+    }
+  }
+}
+
+/* ---- Capabilities puzzle (Phase 5, v2) -------------------------------- */
+@layer components {
+  /* Tabs and blanks: circles centred 0.35d beyond a piece's edge, so they
+     join it through a narrower neck, like a jigsaw knob (see
+     Capabilities.tsx). A tab's centre and its neighbour's blank centre are
+     the same point. */
+  .s7-notch {
+    --d: clamp(2.75rem, 4.5vw, 4rem);
+    position: absolute;
+    width: var(--d);
+    height: var(--d);
+    border-radius: 9999px;
+  }
+  .s7-notch-right {
+    top: 50%;
+    left: 100%;
+    translate: -15% -50%;
+  }
+  .s7-notch-left {
+    top: 50%;
+    left: 0;
+    translate: -15% -50%;
+  }
+  .s7-notch-bottom {
+    left: 50%;
+    top: 100%;
+    translate: -50% -15%;
+  }
+  .s7-notch-top {
+    left: 50%;
+    top: 0;
+    translate: -50% -15%;
+  }
+
+  /* Pieces start apart and snap together on arrival. */
+  @media (prefers-reduced-motion: no-preference) {
+    .s7-piece {
+      transition:
+        translate 1100ms var(--ease-s7-out),
+        rotate 1100ms var(--ease-s7-out);
+      transition-delay: calc(var(--n, 0) * 110ms);
+    }
+    .js .s7-puzzle:not([data-assembled]) .s7-piece {
+      translate: var(--fx, 0) var(--fy, 0);
+      rotate: var(--fr, 0deg);
+    }
+    .s7-puzzle[data-settled] .s7-piece {
+      transition: translate 450ms var(--ease-s7-out);
+      transition-delay: 0ms;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .s7-puzzle[data-settled] .s7-piece:hover {
+      translate: var(--pull, 0);
+    }
+    /* Stacked layout: pull sideways only. */
+    @media (max-width: 1023px) {
+      .s7-puzzle[data-settled] .s7-piece:hover {
+        translate: 0.75rem 0;
+      }
+    }
+  }
+}
+
+/* ---- Exploded view (About) -------------------------------------------- */
+@layer components {
+  /* Orthographic isometric stack: no perspective, so a layer's lift (z)
+     shows on screen as an upward shift of z * sin(58deg) = 0.848z. Labels
+     use the same maths to stay level with their plane. --e is 0..1. */
+  .s7-exploded-stage {
+    --base: 12px;
+    --gap: clamp(40px, 7vw, 100px);
+    --w: clamp(15rem, 30vw, 27rem);
+    --cx: 50%;
+    position: relative;
+    height: clamp(24rem, 50vw, 40rem);
+  }
+  @media (min-width: 1024px) {
+    .s7-exploded-stage {
+      --cx: 30%;
+    }
+  }
+  .s7-exploded-stack {
+    position: absolute;
+    left: var(--cx);
+    top: 58%;
+    width: var(--w);
+    aspect-ratio: 16 / 10;
+    transform: translate(-50%, -50%) rotateX(58deg) rotateZ(-40deg);
+    transform-style: preserve-3d;
+  }
+  .s7-exploded-plane {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    outline: 1px solid var(--line-strong);
+    transform: translateZ(calc((3 - var(--i)) * (var(--base) + var(--gap) * var(--e, 0))));
+  }
+  .s7-exploded-label {
+    position: absolute;
+    left: calc(var(--cx) + var(--w) * 0.72);
+    top: 58%;
+    transform: translateY(
+      calc(-50% - (3 - var(--i)) * (var(--base) + var(--gap) * var(--e, 0)) * 0.848)
+    );
+    /* Hidden while the layers are closed, so names never overlap. */
+    opacity: clamp(0, calc((var(--e, 0) - 0.75) * 4), 1);
+  }
+  /* Keyboard users can reach the layer tabs while the stack is closed:
+     open it fully so the names are visible. */
+  .s7-exploded:focus-within .s7-exploded-stage {
+    --e: 1;
+  }
+  /* The chosen layer slides out of the stack; the others step back. */
+  .s7-exploded-plane {
+    translate: 0 0;
+    transition: translate 450ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease;
+  }
+  .s7-exploded-plane[data-active] {
+    translate: 0 calc(-16% * var(--e, 0));
+  }
+  .s7-exploded-plane:not([data-active]) {
+    opacity: calc(1 - 0.35 * var(--e, 0));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .s7-exploded-plane {
+      transition: none;
+    }
+  }
+}
+
+/* ---- Loading screen: letter portal ------------------------------------ */
+@layer components {
+  .s7-portal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none;
+    place-items: center;
+    background: var(--surface-inverse);
+    color: var(--ink-inverse);
+  }
+  .js .s7-portal {
+    display: grid;
+  }
+  .s7-portal-skip .s7-portal {
+    display: none;
+  }
+  .s7-portal-word {
+    font-size: clamp(5rem, 26vw, 24rem);
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+  .s7-portal-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    visibility: hidden;
+  }
+}
+
+/* ---- Flavor spin (Selected Work, desktop) ------------------------------ */
+/* Unlayered on purpose: the grid's own `grid` utility sits in a later layer
+   and would win over a rule inside @layer components. Only one of the two
+   (spin or grid) may ever show. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .s7-work-grid {
+    display: none;
+  }
+}
+@layer components {
+  .s7-spin {
+    display: none;
+  }
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .s7-spin {
+      display: block;
+      height: calc(var(--n, 4) * 85svh);
+      margin-top: clamp(3.5rem, 6vw, 5rem);
+    }
+  }
+  .s7-spin-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding-top: var(--nav-h);
+    background: var(--spin-bg, var(--surface-0));
+    transition:
+      background-color 600ms var(--ease-s7-out, ease),
+      color 600ms var(--ease-s7-out, ease);
+  }
+  .s7-spin-text {
+    position: absolute;
+    inset: auto 0 auto 0;
+    top: 50%;
+    translate: 0 -40%;
+    opacity: 0;
+    /* Hidden, not just transparent, so it is skipped by contrast checks and
+       never read twice. */
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      visibility 0s linear 350ms,
+      opacity 350ms ease,
+      translate 500ms var(--ease-s7-out, ease);
+  }
+  .s7-spin-text[data-active] {
+    visibility: visible;
+    transition-delay: 0s;
+    opacity: 1;
+    translate: 0 -50%;
+    pointer-events: auto;
+  }
+  .s7-spin-view {
+    perspective: 1600px;
+  }
+  .s7-spin-frame {
+    position: relative;
+    width: min(100%, 34rem);
+    margin-inline: auto;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--surface-3);
+    will-change: transform;
+  }
+  .s7-spin-img {
+    opacity: 0;
+  }
+  .s7-spin-img[data-active] {
+    opacity: 1;
+  }
+}
+
+/* WhatsApp button: hidden while the phone menu is open, so it never covers the menu's own button. */
+[data-menu="open"] .s7-wa {
+  display: none;
+}
+
+/* FAQ: a plus that turns into a minus when the answer is open. */
+.s7-faq summary::-webkit-details-marker {
+  display: none;
+}
+.s7-faq-mark::before {
+  content: "+";
+  font-size: 1.5em;
+  line-height: 1;
+}
+.s7-faq[open] .s7-faq-mark::before {
+  content: "\2212";
+}
+
+/* ---- Capabilities page: the "Our Service" list from the reference ---- */
+/* Not inside @layer, so Tailwind utilities can't override it. */
+.s7-svc-name {
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  line-height: 1.1;
+  color: var(--ink-muted);
+  transition: color 500ms ease;
+}
+.s7-svc-row[data-open] .s7-svc-name {
+  color: var(--ink);
+}
+@media (min-width: 1024px) {
+  .s7-svc-desc {
+    text-align: justify;
+  }
+}
+.s7-svc-box {
+  transition: background-color 500ms ease;
+}
+.s7-svc-row[data-open] .s7-svc-box {
+  background-color: var(--surface-2);
+}
+.s7-svc-row[data-open] {
+  border-bottom-color: var(--line-strong);
+}
+.s7-svc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 650ms var(--ease-s7-out, ease),
+    visibility 0s linear 650ms;
+}
+.s7-svc-row[data-open] .s7-svc-panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows 650ms var(--ease-s7-out, ease),
+    visibility 0s;
+}
+.s7-svc-photo img {
+  scale: 1.08;
+  transition: scale 1200ms var(--ease-s7-out, ease);
+}
+.s7-svc-row[data-open] .s7-svc-photo img {
+  scale: 1;
+}
+
+/* Entrance, once: the first row's bar wipes out from a thin centre strip,
+   then grows down over its photo; the other rows slide in from the left.
+   Hidden only while JS runs (.js) and motion is allowed. */
+@keyframes s7-svc-open {
+  0% {
+    clip-path: inset(2.6rem 16% calc(100% - 3.8rem) 16%);
+  }
+  40% {
+    clip-path: inset(0 0 calc(100% - 6.5rem) 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .s7-svc:not([data-in]) .s7-svc-row:first-child .s7-svc-box {
+    clip-path: inset(2.6rem 16% calc(100% - 3.8rem) 16%);
+  }
+  .js .s7-svc[data-in] .s7-svc-row:first-child .s7-svc-box {
+    animation: s7-svc-open 1500ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+  .js .s7-svc:not([data-in]) .s7-svc-row:first-child .s7-svc-photo img {
+    scale: 1.18;
+  }
+  .js .s7-svc .s7-svc-row:not(:first-child) {
+    transition:
+      opacity 700ms ease calc(700ms + var(--i, 0) * 120ms),
+      translate 800ms var(--ease-s7-out, ease) calc(700ms + var(--i, 0) * 120ms);
+  }
+  .js .s7-svc:not([data-in]) .s7-svc-row:not(:first-child) {
+    opacity: 0;
+    translate: -40px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .s7-svc-panel,
+  .s7-svc-row[data-open] .s7-svc-panel,
+  .s7-svc-photo img {
+    transition: none;
+  }
+}
+
+/* /about role tiles: fill in and out smoothly. */
+@media (prefers-reduced-motion: no-preference) {
+  .s7-role,
+  .s7-role > span {
+    transition:
+      background-color 300ms ease,
+      border-color 300ms ease,
+      color 300ms ease;
+  }
+}
+
+/* ---- Capabilities page pieces (after the Aesthetic Labs reference) ---- */
+.s7-grid-bg {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--line) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--line) 55%, transparent) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+.s7-glass {
+  background: color-mix(in oklab, var(--surface-2) 62%, transparent);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.s7-word {
+  color: var(--ink-muted);
+  transition: color 400ms ease;
+}
+.s7-word[data-lit] {
+  color: var(--ink);
+}
+.s7-cutcorner {
+  /* The corner cut-out the "View project" button sits in. */
+  mask:
+    linear-gradient(#000 0 0),
+    linear-gradient(#000 0 0) top right / 9.75rem 3.25rem no-repeat;
+  mask-composite: exclude;
+  -webkit-mask:
+    linear-gradient(#000 0 0),
+    linear-gradient(#000 0 0) top right / 9.75rem 3.25rem no-repeat;
+  -webkit-mask-composite: xor;
+}
+.s7-drop:nth-child(odd) {
+  border-radius: 50% 50% 50% 0;
+}
+.s7-drop:nth-child(even) {
+  border-radius: 0 50% 50% 50%;
+}
+.s7-drop-photo {
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+.s7-drop:first-child .s7-drop-photo {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .s7-drops:hover .s7-drop .s7-drop-photo {
+    opacity: 0;
+  }
+  .s7-drops:hover .s7-drop:hover .s7-drop-photo {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .s7-marquee {
+    animation: s7-marquee 28s linear infinite;
+  }
+  .s7-ring {
+    animation: s7-spin 36s linear infinite;
+  }
+  .s7-hero-float {
+    animation: s7-float 7s ease-in-out infinite;
+  }
+  .s7-sparkle {
+    animation: s7-twinkle 3.2s ease-in-out infinite;
+  }
+}
+@keyframes s7-marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+@keyframes s7-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes s7-float {
+  50% {
+    translate: 0 -14px;
+  }
+}
+@keyframes s7-twinkle {
+  50% {
+    opacity: 0.35;
+    scale: 0.7;
+  }
+}
+
+/* ============================================================================
+ * Prismic CSS Scroll Effects (#16, #17, #18, #29) for /products
+ * Pure CSS scroll-driven animations with clean fallback & reduced-motion guard.
+ * ========================================================================== */
+@keyframes s7-spatial-zoom {
+  from {
+    opacity: 0.35;
+    transform: perspective(1200px) translateZ(-140px) scale(0.84) translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1200px) translateZ(0px) scale(1) translateY(0px);
+  }
+}
+
+@keyframes s7-slide-band-text {
+  0% {
+    opacity: 0.2;
+    transform: translateX(-36px);
+  }
+  35%,
+  75% {
+    opacity: 1;
+    transform: translateX(0px);
+  }
+  100% {
+    opacity: 0.35;
+    transform: translateX(28px);
+  }
+}
+
+@keyframes s7-slide-band-bg {
+  0% {
+    background-color: var(--surface-0);
+  }
+  35%,
+  70% {
+    background-color: var(--surface-1);
+  }
+  100% {
+    background-color: var(--surface-0);
+  }
+}
+
+@keyframes s7-char-reveal {
+  from {
+    opacity: 0.14;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes s7-subgrid-row {
+  from {
+    opacity: 0.2;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.s7-css-subgrid-parent {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+  gap: 0 1.25rem;
+}
+
+.s7-css-subgrid-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* #16: 3D spatial scroll zoom */
+    .s7-css-spatial-zoom {
+      animation: s7-spatial-zoom linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 48%;
+      will-change: transform, opacity;
+    }
+
+    /* #17: Sliding text with changing background on scroll */
+    .s7-css-slide-band {
+      animation: s7-slide-band-bg linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 95%;
+    }
+    .s7-css-slide-text {
+      animation: s7-slide-band-text linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 95%;
+    }
+
+    /* #18: Character-by-character CSS text reveal on scroll */
+    .s7-css-char {
+      display: inline-block;
+      animation: s7-char-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry calc(4% + var(--ci, 0) * 0.9%) cover calc(26% + var(--ci, 0) * 0.9%);
+    }
+
+    /* #29: CSS scroll animation with subgrid */
+    .s7-css-subgrid-row {
+      animation: s7-subgrid-row linear both;
+      animation-timeline: view();
+      animation-range: entry calc(5% + var(--ri, 0) * 4%) cover calc(32% + var(--ri, 0) * 4%);
+    }
+  }
+}
+
+/* ============================================================================
+ * Prismic #27: CSS Inverted Reveal Scroller (Jhey / ExzdZXN)
+ * ========================================================================== */
+@keyframes s7-inv-brighten {
+  0% {
+    filter: brightness(1.65);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+
+@keyframes s7-inv-clip-out {
+  0% {
+    clip-path: inset(0 0 0 0);
+    filter: brightness(1);
+  }
+  100% {
+    clip-path: inset(100% 0 0 0);
+    filter: brightness(0.45);
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .s7-inv-scroller {
+      position: relative;
+      clip-path: inset(0);
+    }
+
+    .s7-inv-article {
+      position: relative;
+      height: 100svh;
+      z-index: calc(var(--count, 4) - var(--index, 0));
+      view-timeline: --s7-inv-article;
+    }
+
+    .s7-inv-info {
+      width: 44%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .s7-inv-img-wrap {
+      position: fixed;
+      top: var(--nav-h, 4rem);
+      right: 0;
+      left: 46%;
+      bottom: 0;
+      pointer-events: none;
+      z-index: calc(var(--count, 4) - var(--index, 0));
+      animation: s7-inv-brighten linear both;
+      animation-timeline: --s7-inv-article;
+      animation-range: entry 0% entry 50%;
+    }
+
+    .s7-inv-img-media {
+      animation: s7-inv-clip-out linear both;
+      animation-timeline: --s7-inv-article;
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
